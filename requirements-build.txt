@@ -1,0 +1,2 @@
+# 构建环境：64 位 Python 3.11
+pyinstaller==6.22.3

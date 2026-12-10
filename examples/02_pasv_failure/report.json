@@ -1,0 +1,902 @@
+{
+  "schema": "ftpdiag.report/1",
+  "app": {
+    "name": "FTPDiag",
+    "version": "1.0.0",
+    "build_date": "2026-12-10",
+    "author": "LSwzx",
+    "author_github": "https://github.com/LSwzx",
+    "frozen": false
+  },
+  "run": {
+    "id": "EXAMPLE-PASV-20261209",
+    "started_at": "2026-12-09T14:00:00+08:00",
+    "finished_at": "2026-12-09T14:00:02+08:00",
+    "duration_ms": 2100,
+    "admin": false,
+    "windows": {
+      "product": "Windows 10 Pro",
+      "version": "10.0.19045",
+      "machine": "AMD64"
+    },
+    "hostname": "<主机名>",
+    "windows_user": "student",
+    "timeout_seconds": 1.0,
+    "upload_mode": "never",
+    "auto_repair": true
+  },
+  "target": {
+    "sanitized_url": "ftp://203.0.113.10:2121/",
+    "host": "203.0.113.10",
+    "specified_port": 2121,
+    "port_candidates": [
+      2121,
+      21,
+      2021
+    ],
+    "username_masked": "数***",
+    "anonymous": false,
+    "timeout_seconds": 1.0,
+    "scheme": "ftp",
+    "path": "",
+    "url_contained_password": false
+  },
+  "auth": {
+    "encoding": "utf-8",
+    "success": true,
+    "attempts": [
+      {
+        "encoding": "UTF-8",
+        "user_bytes_len": 6,
+        "user_code": 331,
+        "user_text": "331 Password required",
+        "pass_code": 230,
+        "pass_text": "230 Logged in",
+        "note": ""
+      }
+    ],
+    "error_kind": "",
+    "message": "登录成功；服务器接受的用户名编码：UTF-8",
+    "user_accepted": true,
+    "dummy_user_code": 0,
+    "dummy_user_text": "",
+    "password_attempted": true,
+    "lockout_suspected": false,
+    "notes": []
+  },
+  "env": {
+    "collected_at": "2026-12-09T17:00:00+08:00",
+    "admin": false,
+    "windows": {
+      "product": "Windows 10 Pro",
+      "version": "10.0.19045",
+      "machine": "AMD64"
+    },
+    "hostname": "<主机名>",
+    "windows_user": "student",
+    "adapters": [
+      {
+        "name": "WLAN",
+        "description": "Intel Wi-Fi",
+        "mac": "",
+        "ipv4": [
+          "192.168.1.20"
+        ],
+        "ipv6": [],
+        "gateways": [
+          "192.168.1.1"
+        ],
+        "dns": [
+          "192.168.1.1"
+        ],
+        "dhcp": "",
+        "media_state": "",
+        "is_wifi": true
+      }
+    ],
+    "default_routes": [
+      {
+        "destination": "0.0.0.0",
+        "netmask": "0.0.0.0",
+        "gateway": "192.168.1.1",
+        "interface": "192.168.1.20",
+        "metric": "25",
+        "family": "IPv4",
+        "adapter": "WLAN"
+      }
+    ],
+    "route_count": 0,
+    "wifi": {
+      "service_available": true,
+      "state": "已连接",
+      "ssid": "SchoolWiFi",
+      "bssid": "",
+      "authentication": "WPA2-个人",
+      "cipher": "",
+      "signal": "80%",
+      "radio_type": "",
+      "channel": "",
+      "profile": "",
+      "raw_error": "",
+      "interfaces": [],
+      "connected": true
+    },
+    "wifi_profiles": [
+      "SchoolWiFi"
+    ],
+    "proxies": {
+      "enabled": false,
+      "proxy_server": "",
+      "pac_url": "",
+      "proxy_override": "",
+      "auto_detect": false,
+      "env": {},
+      "winhttp_raw": "",
+      "winhttp_direct": false,
+      "registry_error": ""
+    },
+    "dns_servers": [
+      "192.168.1.1"
+    ],
+    "boot_time": "2026-12-09T16:00:00+08:00",
+    "timezone": {
+      "name": "中国标准时间",
+      "offset": "+0800"
+    },
+    "w32time": "",
+    "commands": {
+      "ipconfig": {
+        "command": "ipconfig /all",
+        "returncode": 0,
+        "duration_ms": 0,
+        "ok": true,
+        "error": ""
+      }
+    }
+  },
+  "dns": {
+    "host": "203.0.113.10",
+    "is_ip": true,
+    "system_v4": [
+      "203.0.113.10"
+    ],
+    "system_v6": [],
+    "system_error": "",
+    "system_v4_error": "",
+    "system_v6_error": "",
+    "system_elapsed_ms": 0,
+    "public": [],
+    "nslookup_raw": "",
+    "nslookup_error": "",
+    "divergent": false,
+    "resolution_failed": false,
+    "notes": [
+      "目标是 IP 字面量，跳过 DNS 解析对比。"
+    ],
+    "collected_at": "2026-12-10T17:17:12+08:00",
+    "public_v4": [],
+    "public_v6": [],
+    "public_ok_count": 0
+  },
+  "ports": [
+    {
+      "port": 2121,
+      "primary": true,
+      "connected": true,
+      "peer_ip": "203.0.113.10",
+      "local_ip": "203.0.113.10",
+      "banner": "220 Mock FTP ready",
+      "banner_code": 220,
+      "elapsed_ms": 0,
+      "error": "",
+      "selected": true,
+      "attempts": [
+        {
+          "address": "203.0.113.10",
+          "port": 1098,
+          "connected": true,
+          "elapsed_ms": 0,
+          "error": ""
+        }
+      ]
+    }
+  ],
+  "selected_port": 2121,
+  "selected_peer_ip": "203.0.113.10",
+  "steps": [
+    {
+      "id": "L1_ENV",
+      "title": "1. 本机网络环境",
+      "status": "pass",
+      "started_at": "2026-12-10T17:17:12+08:00",
+      "duration_ms": 0,
+      "summary": "Windows 10 Pro；默认路由 1 条；WiFi 已连接 SchoolWiFi；代理 未启用；DNS 192.168.1.1",
+      "details": {
+        "collected_at": "2026-12-09T17:00:00+08:00",
+        "admin": false,
+        "windows": {
+          "product": "Windows 10 Pro",
+          "version": "10.0.19045",
+          "machine": "AMD64"
+        },
+        "hostname": "<主机名>",
+        "windows_user": "student",
+        "adapters": [
+          {
+            "name": "WLAN",
+            "description": "Intel Wi-Fi",
+            "mac": "",
+            "ipv4": [
+              "192.168.1.20"
+            ],
+            "ipv6": [],
+            "gateways": [
+              "192.168.1.1"
+            ],
+            "dns": [
+              "192.168.1.1"
+            ],
+            "dhcp": "",
+            "media_state": "",
+            "is_wifi": true
+          }
+        ],
+        "default_routes": [
+          {
+            "destination": "0.0.0.0",
+            "netmask": "0.0.0.0",
+            "gateway": "192.168.1.1",
+            "interface": "192.168.1.20",
+            "metric": "25",
+            "family": "IPv4",
+            "adapter": "WLAN"
+          }
+        ],
+        "route_count": 0,
+        "wifi": {
+          "service_available": true,
+          "state": "已连接",
+          "ssid": "SchoolWiFi",
+          "bssid": "",
+          "authentication": "WPA2-个人",
+          "cipher": "",
+          "signal": "80%",
+          "radio_type": "",
+          "channel": "",
+          "profile": "",
+          "raw_error": "",
+          "interfaces": [],
+          "connected": true
+        },
+        "wifi_profiles": [
+          "SchoolWiFi"
+        ],
+        "proxies": {
+          "enabled": false,
+          "proxy_server": "",
+          "pac_url": "",
+          "proxy_override": "",
+          "auto_detect": false,
+          "env": {},
+          "winhttp_raw": "",
+          "winhttp_direct": false,
+          "registry_error": ""
+        },
+        "dns_servers": [
+          "192.168.1.1"
+        ],
+        "boot_time": "2026-12-09T16:00:00+08:00",
+        "timezone": {
+          "name": "中国标准时间",
+          "offset": "+0800"
+        },
+        "w32time": "",
+        "commands": {
+          "ipconfig": {
+            "command": "ipconfig /all",
+            "returncode": 0,
+            "duration_ms": 0,
+            "ok": true,
+            "error": ""
+          }
+        }
+      },
+      "error": "",
+      "raw": ""
+    },
+    {
+      "id": "L2_DNS",
+      "title": "2. DNS 解析",
+      "status": "info",
+      "started_at": "2026-12-10T17:17:12+08:00",
+      "duration_ms": 0,
+      "summary": "目标是 IP，跳过 DNS",
+      "details": {
+        "host": "203.0.113.10",
+        "is_ip": true,
+        "system_v4": [
+          "203.0.113.10"
+        ],
+        "system_v6": [],
+        "system_error": "",
+        "system_v4_error": "",
+        "system_v6_error": "",
+        "system_elapsed_ms": 0,
+        "public": [],
+        "nslookup_raw": "",
+        "nslookup_error": "",
+        "divergent": false,
+        "resolution_failed": false,
+        "notes": [
+          "目标是 IP 字面量，跳过 DNS 解析对比。"
+        ],
+        "collected_at": "2026-12-10T17:17:12+08:00",
+        "public_v4": [],
+        "public_v6": [],
+        "public_ok_count": 0
+      },
+      "error": "",
+      "raw": ""
+    },
+    {
+      "id": "L3_TCP",
+      "title": "3. TCP 连通目标端口",
+      "status": "pass",
+      "started_at": "2026-12-10T17:17:12+08:00",
+      "duration_ms": 0,
+      "summary": "203.0.113.10:2121 已连接",
+      "details": {
+        "ports": [
+          {
+            "port": 2121,
+            "primary": true,
+            "connected": true,
+            "peer_ip": "203.0.113.10",
+            "local_ip": "203.0.113.10",
+            "banner": "220 Mock FTP ready",
+            "banner_code": 220,
+            "elapsed_ms": 0,
+            "error": "",
+            "selected": true,
+            "attempts": [
+              {
+                "address": "203.0.113.10",
+                "port": 1098,
+                "connected": true,
+                "elapsed_ms": 0,
+                "error": ""
+              }
+            ]
+          }
+        ]
+      },
+      "error": "",
+      "raw": ""
+    },
+    {
+      "id": "L4_BANNER",
+      "title": "4. 控制连接 banner",
+      "status": "pass",
+      "started_at": "2026-12-10T17:17:12+08:00",
+      "duration_ms": 0,
+      "summary": "端口 2121 返回 220：220 Mock FTP ready",
+      "details": {
+        "selected_port": 2121,
+        "peer_ip": "203.0.113.10",
+        "banner": "220 Mock FTP ready",
+        "all_ports": [
+          {
+            "port": 1098,
+            "primary": true,
+            "connected": true,
+            "peer_ip": "203.0.113.10",
+            "local_ip": "203.0.113.10",
+            "banner": "220 Mock FTP ready",
+            "banner_code": 220,
+            "elapsed_ms": 0,
+            "error": "",
+            "selected": true,
+            "attempts": [
+              {
+                "address": "203.0.113.10",
+                "port": 1098,
+                "connected": true,
+                "elapsed_ms": 0,
+                "error": ""
+              }
+            ]
+          }
+        ]
+      },
+      "error": "",
+      "raw": ""
+    },
+    {
+      "id": "X_TLS",
+      "title": "TLS 能力探测（信息）",
+      "status": "skip",
+      "started_at": "2026-12-10T17:17:12+08:00",
+      "duration_ms": 14,
+      "summary": "服务器不支持 AUTH TLS；按明文 FTP 继续（符合默认策略）",
+      "details": {
+        "auth_tls_supported": false,
+        "auth_code": 500,
+        "auth_text": "500 AUTH not supported",
+        "handshake_ok": false,
+        "verify_ok": false,
+        "verify_error": "",
+        "protocol": "",
+        "cipher": "",
+        "not_before": "",
+        "not_after": "",
+        "issuer": "",
+        "subject": "",
+        "local_time": "2026-12-10T17:17:12+08:00",
+        "time_problem": "",
+        "error": "服务器不支持 AUTH TLS（500）"
+      },
+      "error": "",
+      "raw": ""
+    },
+    {
+      "id": "L5_LOGIN",
+      "title": "5. 登录（USER/PASS）",
+      "status": "pass",
+      "started_at": "2026-12-10T17:17:12+08:00",
+      "duration_ms": 16,
+      "summary": "登录成功；用户名编码=UTF-8",
+      "details": {
+        "success": true,
+        "encoding": "utf-8",
+        "attempts": [
+          {
+            "encoding": "UTF-8",
+            "user_bytes_len": 6,
+            "user_code": 331,
+            "user_text": "331 Password required",
+            "pass_code": 230,
+            "pass_text": "230 Logged in",
+            "note": ""
+          }
+        ],
+        "dummy_user_code": 0,
+        "dummy_user_text": "",
+        "password_attempted": true,
+        "error_kind": "",
+        "message": "登录成功；服务器接受的用户名编码：UTF-8",
+        "user_accepted": true,
+        "lockout_suspected": false,
+        "notes": []
+      },
+      "error": "",
+      "raw": ""
+    },
+    {
+      "id": "L6_LIST",
+      "title": "6. PWD、LIST/MLSD",
+      "status": "fail",
+      "started_at": "2026-12-10T17:17:15+08:00",
+      "duration_ms": 3031,
+      "summary": "PWD=257 \"/\" is current directory；MLSD：失败，0 个条目",
+      "details": {
+        "pwd": "257 \"/\" is current directory",
+        "listing": {
+          "success": false,
+          "command": "MLSD",
+          "code": 150,
+          "final_code": 0,
+          "data_bytes": 0,
+          "text": "",
+          "entries": [],
+          "entry_count": 0,
+          "passive": {
+            "mode": "PASV",
+            "raw": "227 Entering Passive Mode (10,255,255,1,4,79)",
+            "returned_ip": "10.255.255.1",
+            "returned_port": 1103,
+            "peer_ip": "203.0.113.10",
+            "target_ip": "10.255.255.1",
+            "forced_peer": false,
+            "connected": true,
+            "elapsed_ms": 16,
+            "error": "",
+            "private_returned": true,
+            "differs_from_peer": true,
+            "local_port": 1104
+          },
+          "error": "MLSD 执行异常：连接超时（TimeoutError: timed out）",
+          "elapsed_ms": 3031
+        },
+        "file_encoding": "utf-8",
+        "features": [
+          "EPSV",
+          "MLSD",
+          "SIZE",
+          "UTF8"
+        ]
+      },
+      "error": "MLSD 执行异常：连接超时（TimeoutError: timed out）",
+      "raw": ""
+    },
+    {
+      "id": "L7_PASV",
+      "title": "7. PASV 数据连接",
+      "status": "warn",
+      "started_at": "2026-12-10T17:17:15+08:00",
+      "duration_ms": 16,
+      "summary": "服务器返回 IP 失败，强制控制对端 IP 后成功（典型 NAT/多网卡场景）",
+      "details": {
+        "initial_returned": {
+          "success": false,
+          "command": "MLSD",
+          "code": 150,
+          "final_code": 0,
+          "data_bytes": 0,
+          "text": "",
+          "entries": [],
+          "entry_count": 0,
+          "passive": {
+            "mode": "PASV",
+            "raw": "227 Entering Passive Mode (10,255,255,1,4,79)",
+            "returned_ip": "10.255.255.1",
+            "returned_port": 1103,
+            "peer_ip": "203.0.113.10",
+            "target_ip": "10.255.255.1",
+            "forced_peer": false,
+            "connected": true,
+            "elapsed_ms": 16,
+            "error": "",
+            "private_returned": true,
+            "differs_from_peer": true,
+            "local_port": 1104
+          },
+          "error": "MLSD 执行异常：连接超时（TimeoutError: timed out）",
+          "elapsed_ms": 3031
+        },
+        "forced_peer": {
+          "success": true,
+          "command": "MLSD",
+          "code": 150,
+          "final_code": 226,
+          "data_bytes": 52,
+          "text": "type=file;size=13;modify=20250101000000; hello.txt\r\n",
+          "entries": [
+            {
+              "name": "hello.txt",
+              "size": 13,
+              "is_dir": false,
+              "permissions": "",
+              "raw": "type=file;size=13;modify=20250101000000; hello.txt",
+              "modified": "20250101000000"
+            }
+          ],
+          "entry_count": 1,
+          "passive": {
+            "mode": "PASV",
+            "raw": "227 Entering Passive Mode (10,255,255,1,65,90)",
+            "returned_ip": "10.255.255.1",
+            "returned_port": 16730,
+            "peer_ip": "203.0.113.10",
+            "target_ip": "203.0.113.10",
+            "forced_peer": true,
+            "connected": true,
+            "elapsed_ms": 16,
+            "error": "",
+            "private_returned": true,
+            "differs_from_peer": true,
+            "local_port": 16731
+          },
+          "error": "",
+          "elapsed_ms": 16
+        },
+        "epsv": null,
+        "data_port_tcp": {
+          "ip": "203.0.113.10",
+          "returned_ip": "10.255.255.1",
+          "peer_ip": "203.0.113.10",
+          "port": 16730,
+          "connected": true,
+          "error": "",
+          "elapsed_ms": 16
+        }
+      },
+      "error": "",
+      "raw": ""
+    },
+    {
+      "id": "L8_DOWNLOAD",
+      "title": "8. 小文件下载",
+      "status": "pass",
+      "started_at": "2026-12-10T17:17:15+08:00",
+      "duration_ms": 14,
+      "summary": "hello.txt：成功，13 字节，大小一致（13 字节）",
+      "details": {
+        "kind": "download",
+        "success": true,
+        "filename": "hello.txt",
+        "bytes_count": 13,
+        "expected_size": 13,
+        "sha256": "41f96e96de8ac339e10d2ff2cf445707ea1fc5203e264810f17ef61dfc3c929f",
+        "code": 150,
+        "final_code": 226,
+        "elapsed_ms": 14,
+        "error": "",
+        "permission_denied": false,
+        "integrity": "大小一致（13 字节）",
+        "passive": {
+          "mode": "PASV",
+          "raw": "227 Entering Passive Mode (10,255,255,1,65,92)",
+          "returned_ip": "10.255.255.1",
+          "returned_port": 16732,
+          "peer_ip": "203.0.113.10",
+          "target_ip": "203.0.113.10",
+          "forced_peer": true,
+          "connected": true,
+          "elapsed_ms": 14,
+          "error": "",
+          "private_returned": true,
+          "differs_from_peer": true,
+          "local_port": 16733
+        },
+        "delete_ok": null,
+        "delete_code": 0,
+        "delete_error": "",
+        "critical": false,
+        "local_path": "ftpdiag_dl_d80ih5oc.bin",
+        "data_preview": "",
+        "command": "RETR hello.txt",
+        "response_text": "150 Opening data connection",
+        "final_text": "226 Transfer complete",
+        "delete_text": "",
+        "status_text": "成功"
+      },
+      "error": "",
+      "raw": ""
+    },
+    {
+      "id": "L9_UPLOAD",
+      "title": "9. 上传测试",
+      "status": "skip",
+      "started_at": "2026-12-10T17:17:15+08:00",
+      "duration_ms": 0,
+      "summary": "已按参数跳过上传测试（不会在服务器留下文件）。",
+      "details": {},
+      "error": "",
+      "raw": ""
+    }
+  ],
+  "pasv": {
+    "effective_force_peer": true,
+    "effective_epsv": false,
+    "initial": {
+      "success": false,
+      "command": "MLSD",
+      "code": 150,
+      "final_code": 0,
+      "data_bytes": 0,
+      "text": "",
+      "entries": [],
+      "entry_count": 0,
+      "passive": {
+        "mode": "PASV",
+        "raw": "227 Entering Passive Mode (10,255,255,1,4,79)",
+        "returned_ip": "10.255.255.1",
+        "returned_port": 1103,
+        "peer_ip": "203.0.113.10",
+        "target_ip": "10.255.255.1",
+        "forced_peer": false,
+        "connected": true,
+        "elapsed_ms": 16,
+        "error": "",
+        "private_returned": true,
+        "differs_from_peer": true,
+        "local_port": 1104
+      },
+      "error": "MLSD 执行异常：连接超时（TimeoutError: timed out）",
+      "elapsed_ms": 3031
+    },
+    "forced": {
+      "success": true,
+      "command": "MLSD",
+      "code": 150,
+      "final_code": 226,
+      "data_bytes": 52,
+      "text": "type=file;size=13;modify=20250101000000; hello.txt\r\n",
+      "entries": [
+        {
+          "name": "hello.txt",
+          "size": 13,
+          "is_dir": false,
+          "permissions": "",
+          "raw": "type=file;size=13;modify=20250101000000; hello.txt",
+          "modified": "20250101000000"
+        }
+      ],
+      "entry_count": 1,
+      "passive": {
+        "mode": "PASV",
+        "raw": "227 Entering Passive Mode (10,255,255,1,65,95)",
+        "returned_ip": "10.255.255.1",
+        "returned_port": 16735,
+        "peer_ip": "203.0.113.10",
+        "target_ip": "203.0.113.10",
+        "forced_peer": true,
+        "connected": true,
+        "elapsed_ms": 15,
+        "error": "",
+        "private_returned": true,
+        "differs_from_peer": true,
+        "local_port": 16736
+      },
+      "error": "",
+      "elapsed_ms": 15
+    },
+    "epsv": null
+  },
+  "transfers": {
+    "download": {
+      "kind": "download",
+      "success": true,
+      "filename": "hello.txt",
+      "bytes_count": 13,
+      "expected_size": 13,
+      "sha256": "41f96e96de8ac339e10d2ff2cf445707ea1fc5203e264810f17ef61dfc3c929f",
+      "code": 150,
+      "final_code": 226,
+      "elapsed_ms": 14,
+      "error": "",
+      "permission_denied": false,
+      "integrity": "大小一致（13 字节）",
+      "passive": {
+        "mode": "PASV",
+        "raw": "227 Entering Passive Mode (10,255,255,1,65,92)",
+        "returned_ip": "10.255.255.1",
+        "returned_port": 16732,
+        "peer_ip": "203.0.113.10",
+        "target_ip": "203.0.113.10",
+        "forced_peer": true,
+        "connected": true,
+        "elapsed_ms": 14,
+        "error": "",
+        "private_returned": true,
+        "differs_from_peer": true,
+        "local_port": 16733
+      },
+      "delete_ok": null,
+      "delete_code": 0,
+      "delete_error": "",
+      "critical": false,
+      "local_path": "ftpdiag_dl_d80ih5oc.bin",
+      "data_preview": "",
+      "command": "RETR hello.txt",
+      "response_text": "150 Opening data connection",
+      "final_text": "226 Transfer complete",
+      "delete_text": "",
+      "status_text": "成功"
+    },
+    "upload": null
+  },
+  "active": {},
+  "tls": {
+    "auth_tls_supported": false,
+    "auth_code": 500,
+    "auth_text": "500 AUTH not supported",
+    "handshake_ok": false,
+    "verify_ok": false,
+    "verify_error": "",
+    "protocol": "",
+    "cipher": "",
+    "not_before": "",
+    "not_after": "",
+    "issuer": "",
+    "subject": "",
+    "local_time": "2026-12-10T17:17:12+08:00",
+    "time_problem": "",
+    "error": "服务器不支持 AUTH TLS（500）"
+  },
+  "repairs": [
+    {
+      "level": "A",
+      "id": "A-FORCE-PASV",
+      "title": "PASV 改为强制使用控制连接对端 IP",
+      "command": "程序内设置 PASV 连接目标 = 控制连接对端 IP",
+      "executed": true,
+      "success": true,
+      "before": "PASV 服务器返回 IP 失败；强制对端 IP 成功",
+      "after": "连接、登录、列目录均成功",
+      "rollback": "不修改系统；关闭程序即恢复默认。",
+      "detail": "",
+      "started_at": "2026-12-10T17:17:15+08:00",
+      "error": "",
+      "system_changed": false
+    }
+  ],
+  "snapshots": {
+    "before": {
+      "id": "",
+      "label": "",
+      "path": ""
+    },
+    "after": {
+      "id": "",
+      "label": "",
+      "path": ""
+    },
+    "diff": [],
+    "diff_text": ""
+  },
+  "root_causes": [
+    {
+      "id": "pasv_nat_mismatch",
+      "title": "服务器返回的 PASV IP 不可用（NAT/多网卡地址），需强制使用控制连接对端 IP",
+      "confidence": 0.94,
+      "evidence": [
+        "返回 10.255.255.1:1103，控制对端 203.0.113.10，使用返回 IP，连接成功",
+        "返回 10.255.255.1:16735，控制对端 203.0.113.10，使用对端 IP，连接成功",
+        "强制对端 IP 后目录列表成功"
+      ],
+      "explanation": "PASV 227 返回的 IP 可能是服务器内网地址；客户端连它超时，而控制连接对端 IP 是可达的。",
+      "suggestions": [
+        "A 级：程序已自动切换到强制对端 IP 并复测。",
+        "请服务器管理员配置 pasv_address / NAT 映射，从根本上修复。"
+      ],
+      "level": "高",
+      "auto_fixable": true,
+      "confidence_percent": 94
+    }
+  ],
+  "summary": {
+    "overall": "degraded",
+    "headline": "【示例·PASV】控制连接和登录成功，但服务器 PASV 返回 10.255.255.1；连接该地址超时，强制使用控制对端 IP 后恢复。",
+    "connection_ok": true,
+    "control_connection_ok": true,
+    "login_ok": true,
+    "listing_ok": true,
+    "listing_initial_ok": false,
+    "download_ok": true,
+    "upload_ok": null,
+    "upload_permission_denied": false,
+    "upload_delete_failed": false,
+    "force_peer_used": true,
+    "epsv_used": false,
+    "a_repair_succeeded": true,
+    "b_repair_succeeded": false,
+    "critical": [],
+    "root_cause_top": {
+      "id": "pasv_nat_mismatch",
+      "title": "服务器返回的 PASV IP 不可用（NAT/多网卡地址），需强制使用控制连接对端 IP",
+      "confidence": 0.94,
+      "evidence": [
+        "返回 10.255.255.1:1103，控制对端 203.0.113.10，使用返回 IP，连接成功",
+        "返回 10.255.255.1:16735，控制对端 203.0.113.10，使用对端 IP，连接成功",
+        "强制对端 IP 后目录列表成功"
+      ],
+      "explanation": "PASV 227 返回的 IP 可能是服务器内网地址；客户端连它超时，而控制连接对端 IP 是可达的。",
+      "suggestions": [
+        "A 级：程序已自动切换到强制对端 IP 并复测。",
+        "请服务器管理员配置 pasv_address / NAT 映射，从根本上修复。"
+      ],
+      "level": "高",
+      "auto_fixable": true,
+      "confidence_percent": 94
+    },
+    "next_actions": [
+      "A 级：程序已自动切换到强制对端 IP 并复测。"
+    ],
+    "final_encoding": "utf-8",
+    "effective_port": 2121,
+    "notes": [
+      "A 级修复已把 PASV 策略改为强制控制对端 IP。"
+    ]
+  },
+  "critical_flags": [],
+  "notes": [
+    "A 级修复已把 PASV 策略改为强制控制对端 IP。",
+    "示例报告：使用本地模拟 FTP 服务器生成，目标 IP 203.0.113.10 为文档保留地址。"
+  ],
+  "privacy": {
+    "username_masked": "数***",
+    "password": "******",
+    "notes": "报告与原始日志中密码、用户名均已打码；代理 URL 凭据已抹除。"
+  }
+}

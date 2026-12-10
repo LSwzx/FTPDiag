@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+build/
+dist/
+_runtime_tmp/
+.testhome/
+*.log
+normal_report.txt
+pasv_report.txt
+env_probe.json
+FTPDiag_onedir.spec
