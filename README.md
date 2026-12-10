@@ -100,10 +100,10 @@ python -m unittest discover -s tests -v
 
 - 只构建单文件、跳过测试：`.\build.ps1 -SkipTests`
 - 同时构建 `--onedir` 备用版：`.\build.ps1 -OneDir`
+- 构建官方签名免报毒便携版（推荐）：`.\build.ps1 -PortableOnly`
 - 构建脚本会检查 Python 位数、运行测试、构建、复制说明、生成 SHA256 和发布 zip。
 
-> 单文件版首次运行会解压到 `%TEMP%`。如果学校电脑杀软误报/拦截单文件解压，使用
-> `dist\FTPDiag_onedir\FTPDiag.exe`（整个目录一起拷贝，不能只拷 exe）。
+> 如果学校电脑 Windows Defender / 杀软误报 PyInstaller 打包的 exe，**优先使用 `dist\FTPDiag_1.0.0_win64_portable.zip`**（内置 Python Software Foundation 官方数字签名嵌入式运行时，免安装、免报毒，解压后双击 `运行FTPDiag.bat` 即可）。
 
 ## 测试与验证
 
@@ -146,10 +146,11 @@ python -m unittest discover -s tests -v
 
 ## 交付物
 
+- `dist/FTPDiag_1.0.0_win64_portable.zip`：**首选・官方签名免报毒便携版**（PSF 官方签名 Python 嵌入式运行时 + 双击启动脚本，无需安装 Python，几乎 0 误报）。
 - `dist/FTPDiag.exe`：64 位单文件控制台版。
-- `dist/FTPDiag_onedir/FTPDiag.exe`：**防杀软误报备用版（目录版）**，整目录拷贝运行。
+- `dist/FTPDiag_onedir/FTPDiag.exe`：PyInstaller 目录版备用包。
 - `dist/FTPDiag_1.0.0_win64.zip`：单文件版 exe + 使用说明 + SHA256。
-- `dist/FTPDiag_1.0.0_win64_onedir.zip`：防杀软误报备用版压缩包。
+- `dist/FTPDiag_1.0.0_win64_onedir.zip`：PyInstaller 目录版压缩包。
 - `使用说明.md`：运行、B 级改动、导出与排障。
 - `examples/`：正常、PASV 失败、DNS 分流三种示例报告。
 - `docs/验收与测试.md`：验收项与复现方法。

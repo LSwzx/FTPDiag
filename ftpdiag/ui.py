@@ -17,8 +17,35 @@ def _gui_disabled() -> bool:
     return os.environ.get("FTPDIAG_NO_GUI", "").strip().lower() in ("1", "true", "yes")
 
 
+def _win32_yes_no(title: str, message: str, default: bool = False) -> Optional[bool]:
+    if os.name != "nt":
+        return None
+    try:
+        import ctypes
+        # MB_YESNO=0x04, MB_ICONQUESTION=0x20, MB_TOPMOST=0x40000, MB_SETFOREGROUND=0x10000
+        # MB_DEFBUTTON1=0x00, MB_DEFBUTTON2=0x100
+        flags = 0x04 | 0x20 | 0x40000 | 0x10000 | (0x00 if default else 0x100)
+        res = ctypes.windll.user32.MessageBoxW(None, message, title, flags)
+        return res == 6  # IDYES
+    except Exception:
+        return None
+
+
+def _win32_alert(title: str, message: str) -> bool:
+    if os.name != "nt":
+        return False
+    try:
+        import ctypes
+        # MB_OK=0x00, MB_ICONWARNING=0x30, MB_TOPMOST=0x40000, MB_SETFOREGROUND=0x10000
+        flags = 0x00 | 0x30 | 0x40000 | 0x10000
+        ctypes.windll.user32.MessageBoxW(None, message, title, flags)
+        return True
+    except Exception:
+        return False
+
+
 def ask_yes_no(title: str, message: str, default: bool = False) -> bool:
-    """优先使用 Windows 原生 Tk 弹窗；不可用时退回控制台。"""
+    """优先使用 Windows 原生弹窗（Tk 或 Win32 MessageBoxW）；不可用时退回控制台。"""
     if not _gui_disabled():
         try:
             import tkinter as tk
@@ -33,7 +60,9 @@ def ask_yes_no(title: str, message: str, default: bool = False) -> bool:
             root.destroy()
             return bool(result)
         except Exception:
-            pass
+            win_res = _win32_yes_no(title, message, default=default)
+            if win_res is not None:
+                return win_res
     suffix = " [Y/n]" if default else " [y/N]"
     try:
         ans = input(title + "\n" + message + "\n" + suffix + " ").strip().lower()
@@ -75,7 +104,11 @@ def show_admin_required(message: str = "") -> None:
             root.mainloop()
             return
         except Exception:
-            pass
+            if _win32_alert(
+                "需要管理员权限 - FTPDiag by {}".format(AUTHOR),
+                "B 级修复需要管理员权限（执行入口已禁用）。\n\n" + text,
+            ):
+                return
     print("\n[需要管理员] " + text + "\n")
 
 
